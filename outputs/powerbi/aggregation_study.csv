@@ -1,0 +1,4 @@
+Level,N,CoefVar_pct,SeasonalNaive_MAPE_test,SeasonalNaive_definition
+Horaire,145392,20.151182673855704,11.218473572082909,"même heure, semaine -1"
+Journalier,6059,14.610686129268082,10.298592127909734,"même jour, semaine -1"
+Mensuel,199,10.932796513877793,4.782501545314738,"même mois, année -1 (12 derniers mois)"

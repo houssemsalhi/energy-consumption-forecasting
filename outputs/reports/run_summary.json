@@ -1,0 +1,39 @@
+{
+  "main_series": "PJME",
+  "data_start": "2002-01-01 01:00:00",
+  "data_end": "2018-08-03 00:00:00",
+  "n_hours": 145392,
+  "test_start": "2017-08-03 01:00:00",
+  "cv": "TimeSeriesSplit 5 folds, gap 168 h",
+  "hourly_model_selected": "LightGBM_Tuned",
+  "hourly_model_params": {
+    "learning_rate": 0.13394334706750485,
+    "num_leaves": 159,
+    "min_child_samples": 72,
+    "subsample": 0.5102922471479012,
+    "colsample_bytree": 0.9849549260809971,
+    "reg_lambda": 2.1368329072358767,
+    "reg_alpha": 0.0070689749506246055
+  },
+  "cv_rmse_mean": 359.7425363309706,
+  "cv_rmse_std": 73.61339882422519,
+  "test_rmse": 304.78159523616597,
+  "test_mae": 223.0027459028723,
+  "test_r2": 0.997467900935454,
+  "test_mape": 0.7019472899840302,
+  "test_smape": 0.7011381561069211,
+  "shortterm_selected_strategy": {
+    "24h": "Recursive",
+    "7d": "Direct",
+    "30d": "Direct"
+  },
+  "longterm_model_selected": "ETS_notrend",
+  "longterm_last_complete_month": "2018-07-01",
+  "longterm_horizon_months": 137,
+  "longterm_max_backtested_horizon_months": 60,
+  "forecast_origin_shortterm": "2018-08-03 00:00:00",
+  "library_versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.1.3"
+  }
+}

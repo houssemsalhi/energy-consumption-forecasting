@@ -1,0 +1,218 @@
+REQUÊTES POWER QUERY — une requête par fichier CSV
+Pour chacune : Accueil → Obtenir les données ▾ → Requête vide → clic dans la zone de code → Ctrl+A → Suppr → coller le code → Suivant → clic droit sur la requête → Renommer (nom indiqué sur la ligne ####).
+Prérequis : paramètre DossierCSV et fonction fnCharger déjà créés. Les types sont lus en "en-US".
+
+
+==============================================================================
+PAGE 3 — FORECAST
+==============================================================================
+
+######## Nom de la requête : actual_vs_forecast_monthly  (12 lignes) ########
+let
+  Source = fnCharger("actual_vs_forecast_monthly.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Month", type date}, {"Region", type text}, {"Actual", type number}, {"Forecast", type number}, {"Segment", type text}}, "en-US"),
+  SansDoublons = Table.Distinct(Types, {"Month"})
+in
+  SansDoublons
+
+######## Nom de la requête : predictions_test_hourly  (8,760 lignes) ########
+let
+  Source = fnCharger("predictions_test_hourly.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Datetime", type datetime}, {"Region", type text}, {"Actual_MW", type number}, {"Predicted_MW", type number}, {"Baseline_SeasonalNaive168_MW", type number}, {"Baseline_Naive_MW", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types, {"Datetime"}),
+  AjoutDate = Table.AddColumn(SansDoublons, "Date", each Date.From([Datetime]), type date),
+  AjoutHeure = Table.AddColumn(AjoutDate, "Hour", each Time.Hour(DateTime.Time([Datetime])), Int64.Type)
+in
+  AjoutHeure
+
+######## Nom de la requête : longterm_forecast_monthly  (336 lignes) ########
+let
+  Source = fnCharger("longterm_forecast_monthly.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"MonthStart", type date}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"Region", type text}, {"Type", type text}, {"Model", type text}, {"StepAhead", Int64.Type}, {"Load_MW", type number}, {"Lower_MW", type number}, {"Upper_MW", type number}, {"ModelSpread_Min_MW", type number}, {"ModelSpread_Max_MW", type number}, {"IntervalMethod", type text}, {"HoursInMonth", Int64.Type}, {"Energy_MWh", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : longterm_forecast_annual  (28 lignes) ########
+let
+  Source = fnCharger("longterm_forecast_annual.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Year", Int64.Type}, {"Region", type text}, {"Type", type text}, {"Annual_Mean_MW", type number}, {"Lower_MW", type number}, {"Upper_MW", type number}, {"Energy_MWh", type number}, {"N_Months", Int64.Type}, {"N_Actual_Months", Int64.Type}, {"N_Forecast_Months", Int64.Type}, {"YoY_pct", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : forecast_hourly_shortterm  (1,920 lignes) ########
+let
+  Source = fnCharger("forecast_hourly_shortterm.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Datetime", type datetime}, {"Region", type text}, {"Horizon", type text}, {"Type", type text}, {"Strategy", type text}, {"Step", Int64.Type}, {"Load_MW", type number}, {"Lower_MW", type number}, {"Upper_MW", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types),
+  AjoutDate = Table.AddColumn(SansDoublons, "Date", each Date.From([Datetime]), type date),
+  AjoutHeure = Table.AddColumn(AjoutDate, "Hour", each Time.Hour(DateTime.Time([Datetime])), Int64.Type)
+in
+  AjoutHeure
+
+######## Nom de la requête : forecast_daily_30d  (31 lignes) ########
+let
+  Source = fnCharger("forecast_daily_30d.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Date", type date}, {"MeanLoad_MW", type number}, {"MaxLoad_MW", type number}, {"MinLoad_MW", type number}, {"Lower_MW", type number}, {"Upper_MW", type number}, {"Hours", Int64.Type}, {"TotalEnergy_MWh", type number}, {"Type", type text}, {"Region", type text}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : longterm_backtest_metrics  (32 lignes) ########
+let
+  Source = fnCharger("longterm_backtest_metrics.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Model", type text}, {"Horizon_months", Int64.Type}, {"N_origins", Int64.Type}, {"MAE", type number}, {"MSE", type number}, {"RMSE", type number}, {"R2", type number}, {"MAPE", type number}, {"sMAPE", type number}, {"Bias_pct", type number}, {"AnnualBlock_MAPE", type number}, {"IsSelected", Int64.Type}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : shortterm_backtest_metrics  (12 lignes) ########
+let
+  Source = fnCharger("shortterm_backtest_metrics.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Horizon", type text}, {"HorizonHours", Int64.Type}, {"Method", type text}, {"MAE", type number}, {"MSE", type number}, {"RMSE", type number}, {"R2", type number}, {"MAPE", type number}, {"sMAPE", type number}, {"MAPE_std_origins", type number}, {"N_origins", Int64.Type}, {"IsSelected", Int64.Type}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+==============================================================================
+PAGE 1 — ANALYSE
+==============================================================================
+
+######## Nom de la requête : fact_hourly_main_series  (145,392 lignes) ########
+let
+  Source = fnCharger("fact_hourly_main_series.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Datetime", type datetime}, {"Region", type text}, {"Load_MW", type number}, {"IsImputed", Int64.Type}, {"IsSpikeFlag", Int64.Type}}, "en-US"),
+  ValeursValides = Table.SelectRows(Types, each [Load_MW] <> null and [Load_MW] > 0),
+  SansDoublons = Table.Distinct(ValeursValides, {"Datetime"}),
+  AjoutDate = Table.AddColumn(SansDoublons, "Date", each Date.From([Datetime]), type date),
+  AjoutHeure = Table.AddColumn(AjoutDate, "Hour", each Time.Hour(DateTime.Time([Datetime])), Int64.Type)
+in
+  AjoutHeure
+
+######## Nom de la requête : fact_daily_all_regions  (45,443 lignes) ########
+let
+  Source = fnCharger("fact_daily_all_regions.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Region", type text}, {"Date", type date}, {"MeanLoad_MW", type number}, {"MaxLoad_MW", type number}, {"MinLoad_MW", type number}, {"TotalEnergy_MWh", type number}, {"HoursObserved", Int64.Type}, {"ImputedHours", Int64.Type}, {"IsComplete", Int64.Type}}, "en-US"),
+  SansDoublons = Table.Distinct(Types, {"Region", "Date"})
+in
+  SansDoublons
+
+######## Nom de la requête : fact_monthly_all_regions  (1,504 lignes) ########
+let
+  Source = fnCharger("fact_monthly_all_regions.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Region", type text}, {"MonthStart", type date}, {"MeanLoad_MW", type number}, {"MaxLoad_MW", type number}, {"MinLoad_MW", type number}, {"TotalEnergy_MWh", type number}, {"HoursObserved", Int64.Type}, {"ImputedHours", Int64.Type}, {"IsComplete", Int64.Type}}, "en-US"),
+  SansDoublons = Table.Distinct(Types, {"Region", "MonthStart"})
+in
+  SansDoublons
+
+######## Nom de la requête : fact_annual_all_regions  (134 lignes) ########
+let
+  Source = fnCharger("fact_annual_all_regions.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Region", type text}, {"index", Int64.Type}, {"Year", Int64.Type}, {"MeanLoad_MW", type number}, {"MaxLoad_MW", type number}, {"MinLoad_MW", type number}, {"TotalEnergy_MWh", type number}, {"HoursObserved", Int64.Type}, {"IsComplete", Int64.Type}}, "en-US"),
+  SansColonneInutile = Table.RemoveColumns(Types, {"index"}),
+  SansDoublons = Table.Distinct(SansColonneInutile, {"Region", "Year"})
+in
+  SansDoublons
+
+######## Nom de la requête : eda_hourly_profile  (672 lignes) ########
+let
+  Source = fnCharger("eda_hourly_profile.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Season", type text}, {"DayOfWeek", Int64.Type}, {"Hour", Int64.Type}, {"MeanLoad_MW", type number}, {"Region", type text}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : eda_month_year_profile  (200 lignes) ########
+let
+  Source = fnCharger("eda_month_year_profile.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Year", Int64.Type}, {"Month", Int64.Type}, {"MeanLoad_MW", type number}, {"MaxLoad_MW", type number}, {"MinLoad_MW", type number}, {"Region", type text}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : kpi_summary_main_series  (1 lignes) ########
+let
+  Source = fnCharger("kpi_summary_main_series.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Region", type text}, {"Start", type datetime}, {"End", type date}, {"Hours", Int64.Type}, {"TotalEnergy_GWh", type number}, {"MeanLoad_MW", type number}, {"MedianLoad_MW", type number}, {"MaxLoad_MW", type number}, {"MaxLoad_Datetime", type datetime}, {"MinLoad_MW", type number}, {"MinLoad_Datetime", type datetime}, {"StdLoad_MW", type number}, {"LoadFactor", type number}, {"TrendStrength", type number}, {"SeasonalStrength", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : dim_region  (12 lignes) ########
+let
+  Source = fnCharger("dim_region.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Region", type text}, {"IsMainSeries", Int64.Type}, {"Start", type datetime}, {"End", type date}, {"SpanYears", type number}, {"ValidHours", Int64.Type}, {"Coverage", type number}, {"Mean_MW", type number}, {"Max_MW", type number}, {"Min_MW", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+==============================================================================
+PAGE 2 — SCRIPTS PYTHON
+==============================================================================
+
+######## Nom de la requête : model_comparison  (12 lignes) ########
+let
+  Source = fnCharger("model_comparison.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Model", type text}, {"MAE_mean", type number}, {"MSE_mean", type number}, {"RMSE_mean", type number}, {"R2_mean", type number}, {"MAPE_mean", type number}, {"sMAPE_mean", type number}, {"MAE_std", type number}, {"MSE_std", type number}, {"RMSE_std", type number}, {"R2_std", type number}, {"MAPE_std", type number}, {"sMAPE_std", type number}, {"FitTime_s", type number}, {"PredTime_s", type number}, {"Rank_RMSE", Int64.Type}, {"Test_MAE", type number}, {"Test_MSE", type number}, {"Test_RMSE", type number}, {"Test_R2", type number}, {"Test_MAPE", type number}, {"Test_sMAPE", type number}, {"RMSE_train", type number}, {"Test_FitTime_s", type number}, {"Test_PredTime_s", type number}, {"Overfit_ratio_test_over_train", type number}, {"IsSelected", Int64.Type}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : cv_results_by_fold  (60 lignes) ########
+let
+  Source = fnCharger("cv_results_by_fold.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"MAE", type number}, {"MSE", type number}, {"RMSE", type number}, {"R2", type number}, {"MAPE", type number}, {"sMAPE", type number}, {"Model", type text}, {"Fold", Int64.Type}, {"FitTime_s", type number}, {"PredTime_s", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : feature_importance  (28 lignes) ########
+let
+  Source = fnCharger("feature_importance.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Feature", type text}, {"Importance_Native", type number}, {"Mean_Abs_SHAP", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : error_by_period  (43 lignes) ########
+let
+  Source = fnCharger("error_by_period.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Dimension", type text}, {"Key", Int64.Type}, {"MAE", type number}, {"MAPE", type number}, {"Bias_MW", type number}, {"N", Int64.Type}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : learning_curve  (6 lignes) ########
+let
+  Source = fnCharger("learning_curve.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"TrainRows", Int64.Type}, {"TrainYears", type number}, {"RMSE_train", type number}, {"RMSE_val", type number}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : early_stopping_curve  (300 lignes) ########
+let
+  Source = fnCharger("early_stopping_curve.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Model", type text}, {"Iteration", Int64.Type}, {"Validation_RMSE", type number}, {"Is_Best", Int64.Type}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : classification_metrics  (7 lignes) ########
+let
+  Source = fnCharger("classification_metrics.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Model", type text}, {"Type", type text}, {"Accuracy", type number}, {"Precision", type number}, {"Recall", type number}, {"F1", type number}, {"Error_rate", type number}, {"ROC_AUC", type number}, {"TN", Int64.Type}, {"FP", Int64.Type}, {"FN", Int64.Type}, {"TP", Int64.Type}, {"Val_F1", type number}, {"Train_rows", Int64.Type}, {"Fit_seconds", type number}, {"Selected", Int64.Type}, {"Threshold_MW", type number}, {"Region", type text}}, "en-US"),
+  SansDoublons = Table.Distinct(Types)
+in
+  SansDoublons
+
+######## Nom de la requête : classification_predictions_test  (8,760 lignes) ########
+let
+  Source = fnCharger("classification_predictions_test.csv"),
+  Types = Table.TransformColumnTypes(Source, {{"Datetime", type datetime}, {"Region", type text}, {"Load_MW", type number}, {"Threshold_MW", type number}, {"Actual_Class", Int64.Type}, {"Predicted_Class", Int64.Type}, {"Peak_Probability", type number}, {"Peak_Score", type number}, {"Model", type text}, {"Result", type text}}, "en-US"),
+  SansDoublons = Table.Distinct(Types, {"Datetime"}),
+  AjoutDate = Table.AddColumn(SansDoublons, "Date", each Date.From([Datetime]), type date),
+  AjoutHeure = Table.AddColumn(AjoutDate, "Hour", each Time.Hour(DateTime.Time([Datetime])), Int64.Type)
+in
+  AjoutHeure

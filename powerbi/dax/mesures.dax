@@ -1,0 +1,11 @@
+// ---- Page Forecast : précision sur le jeu de test (table predictions_test_hourly) ----
+MAE (MW)  = AVERAGEX ( predictions_test_hourly, ABS ( predictions_test_hourly[Actual_MW] - predictions_test_hourly[Predicted_MW] ) )
+RMSE (MW) = SQRT ( AVERAGEX ( predictions_test_hourly, ( predictions_test_hourly[Actual_MW] - predictions_test_hourly[Predicted_MW] ) ^ 2 ) )
+MAPE      = AVERAGEX ( predictions_test_hourly, DIVIDE ( ABS ( predictions_test_hourly[Actual_MW] - predictions_test_hourly[Predicted_MW] ), predictions_test_hourly[Actual_MW] ) )
+
+// ---- Page Analyse : chiffres clés (table fact_daily_all_regions) ----
+Charge moyenne (MW)   = DIVIDE ( SUMX ( fact_daily_all_regions, fact_daily_all_regions[MeanLoad_MW] * fact_daily_all_regions[HoursObserved] ), SUM ( fact_daily_all_regions[HoursObserved] ) )
+Charge maximale (MW)  = MAX ( fact_daily_all_regions[MaxLoad_MW] )
+Charge minimale (MW)  = MIN ( fact_daily_all_regions[MinLoad_MW] )
+Énergie totale (GWh)  = DIVIDE ( SUM ( fact_daily_all_regions[TotalEnergy_MWh] ), 1000 )
+Heures observées      = SUM ( fact_daily_all_regions[HoursObserved] )

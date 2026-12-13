@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+# Données brutes (non redistribuées)
+data/raw/
+data/*.csv
+# Power BI
+*.pbix.bak
+.pbi/
+*.pbi*
+# Systèmes
+.DS_Store
+Thumbs.db

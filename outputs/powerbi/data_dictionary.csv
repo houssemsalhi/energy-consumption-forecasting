@@ -1,0 +1,293 @@
+Folder,File,Column,DType,Description
+powerbi,eda_hourly_profile.csv,Season,object,Saison
+powerbi,eda_hourly_profile.csv,DayOfWeek,int32,Jour de semaine (0 = lundi ; dim_date : 1 = lundi)
+powerbi,eda_hourly_profile.csv,Hour,int32,Heure (0-23)
+powerbi,eda_hourly_profile.csv,MeanLoad_MW,float64,Charge moyenne (MW)
+powerbi,eda_hourly_profile.csv,Region,object,Région / série PJM
+powerbi,eda_month_year_profile.csv,Year,int32,Année
+powerbi,eda_month_year_profile.csv,Month,int32,Mois (1-12)
+powerbi,eda_month_year_profile.csv,MeanLoad_MW,float64,Charge moyenne (MW)
+powerbi,eda_month_year_profile.csv,MaxLoad_MW,float64,Charge maximale (MW)
+powerbi,eda_month_year_profile.csv,MinLoad_MW,float64,Charge minimale (MW)
+powerbi,eda_month_year_profile.csv,Region,object,Région / série PJM
+powerbi,kpi_summary_main_series.csv,Region,object,Région / série PJM
+powerbi,kpi_summary_main_series.csv,Start,object,
+powerbi,kpi_summary_main_series.csv,End,object,
+powerbi,kpi_summary_main_series.csv,Hours,int64,
+powerbi,kpi_summary_main_series.csv,TotalEnergy_GWh,float64,
+powerbi,kpi_summary_main_series.csv,MeanLoad_MW,float64,Charge moyenne (MW)
+powerbi,kpi_summary_main_series.csv,MedianLoad_MW,float64,
+powerbi,kpi_summary_main_series.csv,MaxLoad_MW,float64,Charge maximale (MW)
+powerbi,kpi_summary_main_series.csv,MaxLoad_Datetime,object,
+powerbi,kpi_summary_main_series.csv,MinLoad_MW,float64,Charge minimale (MW)
+powerbi,kpi_summary_main_series.csv,MinLoad_Datetime,object,
+powerbi,kpi_summary_main_series.csv,StdLoad_MW,float64,
+powerbi,kpi_summary_main_series.csv,LoadFactor,float64,
+powerbi,kpi_summary_main_series.csv,TrendStrength,float64,
+powerbi,kpi_summary_main_series.csv,SeasonalStrength,float64,
+powerbi,fact_daily_all_regions.csv,Region,object,Région / série PJM
+powerbi,fact_daily_all_regions.csv,Date,object,Date (jour)
+powerbi,fact_daily_all_regions.csv,MeanLoad_MW,float64,Charge moyenne (MW)
+powerbi,fact_daily_all_regions.csv,MaxLoad_MW,float64,Charge maximale (MW)
+powerbi,fact_daily_all_regions.csv,MinLoad_MW,float64,Charge minimale (MW)
+powerbi,fact_daily_all_regions.csv,TotalEnergy_MWh,float64,Énergie totale (MWh) = somme des charges horaires
+powerbi,fact_daily_all_regions.csv,HoursObserved,int64,Nombre d'heures observées
+powerbi,fact_daily_all_regions.csv,ImputedHours,int64,Nombre d'heures imputées
+powerbi,fact_daily_all_regions.csv,IsComplete,int64,1 = période complète (utilisable pour l'analyse)
+powerbi,fact_monthly_all_regions.csv,Region,object,Région / série PJM
+powerbi,fact_monthly_all_regions.csv,MonthStart,object,Premier jour du mois
+powerbi,fact_monthly_all_regions.csv,MeanLoad_MW,float64,Charge moyenne (MW)
+powerbi,fact_monthly_all_regions.csv,MaxLoad_MW,float64,Charge maximale (MW)
+powerbi,fact_monthly_all_regions.csv,MinLoad_MW,float64,Charge minimale (MW)
+powerbi,fact_monthly_all_regions.csv,TotalEnergy_MWh,float64,Énergie totale (MWh) = somme des charges horaires
+powerbi,fact_monthly_all_regions.csv,HoursObserved,int64,Nombre d'heures observées
+powerbi,fact_monthly_all_regions.csv,ImputedHours,int64,Nombre d'heures imputées
+powerbi,fact_monthly_all_regions.csv,IsComplete,int64,1 = période complète (utilisable pour l'analyse)
+powerbi,fact_annual_all_regions.csv,Region,object,Région / série PJM
+powerbi,fact_annual_all_regions.csv,index,int64,
+powerbi,fact_annual_all_regions.csv,Year,int32,Année
+powerbi,fact_annual_all_regions.csv,MeanLoad_MW,float64,Charge moyenne (MW)
+powerbi,fact_annual_all_regions.csv,MaxLoad_MW,float64,Charge maximale (MW)
+powerbi,fact_annual_all_regions.csv,MinLoad_MW,float64,Charge minimale (MW)
+powerbi,fact_annual_all_regions.csv,TotalEnergy_MWh,float64,Énergie totale (MWh) = somme des charges horaires
+powerbi,fact_annual_all_regions.csv,HoursObserved,int64,Nombre d'heures observées
+powerbi,fact_annual_all_regions.csv,IsComplete,int64,1 = période complète (utilisable pour l'analyse)
+powerbi,cv_fold_periods.csv,Fold,int64,Numéro du fold TimeSeriesSplit
+powerbi,cv_fold_periods.csv,Train_Start,object,
+powerbi,cv_fold_periods.csv,Train_End,object,
+powerbi,cv_fold_periods.csv,Gap_Hours,int64,
+powerbi,cv_fold_periods.csv,Val_Start,object,
+powerbi,cv_fold_periods.csv,Val_End,object,
+powerbi,cv_fold_periods.csv,Train_Rows,int64,
+powerbi,cv_fold_periods.csv,Val_Rows,int64,
+powerbi,cv_results_by_fold.csv,MAE,float64,Erreur absolue moyenne (MW)
+powerbi,cv_results_by_fold.csv,MSE,float64,Erreur quadratique moyenne
+powerbi,cv_results_by_fold.csv,RMSE,float64,Racine de l'erreur quadratique moyenne (MW)
+powerbi,cv_results_by_fold.csv,R2,float64,Coefficient de détermination
+powerbi,cv_results_by_fold.csv,MAPE,float64,Erreur absolue moyenne en % (y ≠ 0)
+powerbi,cv_results_by_fold.csv,sMAPE,float64,MAPE symétrique en %
+powerbi,cv_results_by_fold.csv,Model,object,Nom du modèle
+powerbi,cv_results_by_fold.csv,Fold,int64,Numéro du fold TimeSeriesSplit
+powerbi,cv_results_by_fold.csv,FitTime_s,float64,Temps d'entraînement (s)
+powerbi,cv_results_by_fold.csv,PredTime_s,float64,Temps de prédiction (s)
+powerbi,tuning_trials.csv,Trial,int64,
+powerbi,tuning_trials.csv,CV_RMSE,float64,
+powerbi,tuning_trials.csv,params_colsample_bytree,float64,
+powerbi,tuning_trials.csv,params_learning_rate,float64,
+powerbi,tuning_trials.csv,params_min_child_samples,int64,
+powerbi,tuning_trials.csv,params_num_leaves,int64,
+powerbi,tuning_trials.csv,params_reg_alpha,float64,
+powerbi,tuning_trials.csv,params_reg_lambda,float64,
+powerbi,tuning_trials.csv,params_subsample,float64,
+powerbi,learning_curve.csv,TrainRows,int64,
+powerbi,learning_curve.csv,TrainYears,float64,
+powerbi,learning_curve.csv,RMSE_train,float64,
+powerbi,learning_curve.csv,RMSE_val,float64,
+powerbi,early_stopping_curve.csv,Model,object,Nom du modèle
+powerbi,early_stopping_curve.csv,Iteration,int64,
+powerbi,early_stopping_curve.csv,Validation_RMSE,float64,
+powerbi,early_stopping_curve.csv,Is_Best,int64,
+powerbi,model_comparison.csv,Model,object,Nom du modèle
+powerbi,model_comparison.csv,MAE_mean,float64,
+powerbi,model_comparison.csv,MSE_mean,float64,
+powerbi,model_comparison.csv,RMSE_mean,float64,RMSE moyenne sur les folds (MW)
+powerbi,model_comparison.csv,R2_mean,float64,
+powerbi,model_comparison.csv,MAPE_mean,float64,
+powerbi,model_comparison.csv,sMAPE_mean,float64,
+powerbi,model_comparison.csv,MAE_std,float64,
+powerbi,model_comparison.csv,MSE_std,float64,
+powerbi,model_comparison.csv,RMSE_std,float64,Écart-type de la RMSE entre folds
+powerbi,model_comparison.csv,R2_std,float64,
+powerbi,model_comparison.csv,MAPE_std,float64,
+powerbi,model_comparison.csv,sMAPE_std,float64,
+powerbi,model_comparison.csv,FitTime_s,float64,Temps d'entraînement (s)
+powerbi,model_comparison.csv,PredTime_s,float64,Temps de prédiction (s)
+powerbi,model_comparison.csv,Rank_RMSE,int64,
+powerbi,model_comparison.csv,Test_MAE,float64,
+powerbi,model_comparison.csv,Test_MSE,float64,
+powerbi,model_comparison.csv,Test_RMSE,float64,RMSE sur le test chronologique (MW)
+powerbi,model_comparison.csv,Test_R2,float64,
+powerbi,model_comparison.csv,Test_MAPE,float64,MAPE sur le test (%)
+powerbi,model_comparison.csv,Test_sMAPE,float64,
+powerbi,model_comparison.csv,RMSE_train,float64,
+powerbi,model_comparison.csv,Test_FitTime_s,float64,
+powerbi,model_comparison.csv,Test_PredTime_s,float64,
+powerbi,model_comparison.csv,Overfit_ratio_test_over_train,float64,
+powerbi,model_comparison.csv,IsSelected,int64,1 = modèle/stratégie retenu(e) par validation
+powerbi,predictions_test_hourly.csv,Datetime,object,Horodatage horaire (heure locale du dataset)
+powerbi,predictions_test_hourly.csv,Region,object,Région / série PJM
+powerbi,predictions_test_hourly.csv,Actual_MW,float64,Charge réelle (MW)
+powerbi,predictions_test_hourly.csv,Predicted_MW,float64,Charge prédite (MW)
+powerbi,predictions_test_hourly.csv,Baseline_SeasonalNaive168_MW,float64,
+powerbi,predictions_test_hourly.csv,Baseline_Naive_MW,float64,
+powerbi,error_by_period.csv,Dimension,object,Dimension d'agrégation de l'erreur (Hour / DayOfWeek / Month)
+powerbi,error_by_period.csv,Key,int32,Valeur de la dimension
+powerbi,error_by_period.csv,MAE,float64,Erreur absolue moyenne (MW)
+powerbi,error_by_period.csv,MAPE,float64,Erreur absolue moyenne en % (y ≠ 0)
+powerbi,error_by_period.csv,Bias_MW,float64,Biais moyen réel − prédit (MW)
+powerbi,error_by_period.csv,N,int64,
+powerbi,feature_importance.csv,Feature,object,Nom de la variable
+powerbi,feature_importance.csv,Importance_Native,float64,Importance native normalisée du modèle
+powerbi,feature_importance.csv,Mean_Abs_SHAP,float64,Moyenne de |SHAP|
+powerbi,shortterm_backtest_metrics.csv,Horizon,object,"Horizon de prévision court terme (24h, 7d, 30d)"
+powerbi,shortterm_backtest_metrics.csv,HorizonHours,int64,
+powerbi,shortterm_backtest_metrics.csv,Method,object,
+powerbi,shortterm_backtest_metrics.csv,MAE,float64,Erreur absolue moyenne (MW)
+powerbi,shortterm_backtest_metrics.csv,MSE,float64,Erreur quadratique moyenne
+powerbi,shortterm_backtest_metrics.csv,RMSE,float64,Racine de l'erreur quadratique moyenne (MW)
+powerbi,shortterm_backtest_metrics.csv,R2,float64,Coefficient de détermination
+powerbi,shortterm_backtest_metrics.csv,MAPE,float64,Erreur absolue moyenne en % (y ≠ 0)
+powerbi,shortterm_backtest_metrics.csv,sMAPE,float64,MAPE symétrique en %
+powerbi,shortterm_backtest_metrics.csv,MAPE_std_origins,float64,
+powerbi,shortterm_backtest_metrics.csv,N_origins,int64,
+powerbi,shortterm_backtest_metrics.csv,IsSelected,int64,1 = modèle/stratégie retenu(e) par validation
+powerbi,shortterm_error_by_day_ahead.csv,Horizon,object,"Horizon de prévision court terme (24h, 7d, 30d)"
+powerbi,shortterm_error_by_day_ahead.csv,Method,object,
+powerbi,shortterm_error_by_day_ahead.csv,DayAhead,int64,
+powerbi,shortterm_error_by_day_ahead.csv,MAPE,float64,Erreur absolue moyenne en % (y ≠ 0)
+powerbi,shortterm_error_by_day_ahead.csv,MAE,float64,Erreur absolue moyenne (MW)
+powerbi,forecast_hourly_all_strategies.csv,Datetime,object,Horodatage horaire (heure locale du dataset)
+powerbi,forecast_hourly_all_strategies.csv,Horizon,object,"Horizon de prévision court terme (24h, 7d, 30d)"
+powerbi,forecast_hourly_all_strategies.csv,Strategy,object,Stratégie de prévision (Recursive / Direct / Actual)
+powerbi,forecast_hourly_all_strategies.csv,Step,int64,Numéro du pas de prévision (heures après l'origine)
+powerbi,forecast_hourly_all_strategies.csv,Load_MW,float64,Charge électrique (MW) : réelle ('Actual') ou prévue ('Forecast') selon Type
+powerbi,forecast_hourly_all_strategies.csv,Lower_MW,float64,Borne basse de l'intervalle empirique 90 % (vide pour les valeurs réelles)
+powerbi,forecast_hourly_all_strategies.csv,Upper_MW,float64,Borne haute de l'intervalle empirique 90 %
+powerbi,forecast_hourly_all_strategies.csv,IsSelected,int64,1 = modèle/stratégie retenu(e) par validation
+powerbi,forecast_hourly_all_strategies.csv,Type,object,Actual = valeur historique réelle ; Forecast = estimation future
+powerbi,forecast_hourly_all_strategies.csv,Region,object,Région / série PJM
+powerbi,forecast_hourly_shortterm.csv,Datetime,object,Horodatage horaire (heure locale du dataset)
+powerbi,forecast_hourly_shortterm.csv,Region,object,Région / série PJM
+powerbi,forecast_hourly_shortterm.csv,Horizon,object,"Horizon de prévision court terme (24h, 7d, 30d)"
+powerbi,forecast_hourly_shortterm.csv,Type,object,Actual = valeur historique réelle ; Forecast = estimation future
+powerbi,forecast_hourly_shortterm.csv,Strategy,object,Stratégie de prévision (Recursive / Direct / Actual)
+powerbi,forecast_hourly_shortterm.csv,Step,int64,Numéro du pas de prévision (heures après l'origine)
+powerbi,forecast_hourly_shortterm.csv,Load_MW,float64,Charge électrique (MW) : réelle ('Actual') ou prévue ('Forecast') selon Type
+powerbi,forecast_hourly_shortterm.csv,Lower_MW,float64,Borne basse de l'intervalle empirique 90 % (vide pour les valeurs réelles)
+powerbi,forecast_hourly_shortterm.csv,Upper_MW,float64,Borne haute de l'intervalle empirique 90 %
+powerbi,forecast_daily_30d.csv,Date,object,Date (jour)
+powerbi,forecast_daily_30d.csv,MeanLoad_MW,float64,Charge moyenne (MW)
+powerbi,forecast_daily_30d.csv,MaxLoad_MW,float64,Charge maximale (MW)
+powerbi,forecast_daily_30d.csv,MinLoad_MW,float64,Charge minimale (MW)
+powerbi,forecast_daily_30d.csv,Lower_MW,float64,Borne basse de l'intervalle empirique 90 % (vide pour les valeurs réelles)
+powerbi,forecast_daily_30d.csv,Upper_MW,float64,Borne haute de l'intervalle empirique 90 %
+powerbi,forecast_daily_30d.csv,Hours,int64,
+powerbi,forecast_daily_30d.csv,TotalEnergy_MWh,float64,Énergie totale (MWh) = somme des charges horaires
+powerbi,forecast_daily_30d.csv,Type,object,Actual = valeur historique réelle ; Forecast = estimation future
+powerbi,forecast_daily_30d.csv,Region,object,Région / série PJM
+powerbi,aggregation_study.csv,Level,object,
+powerbi,aggregation_study.csv,N,int64,
+powerbi,aggregation_study.csv,CoefVar_pct,float64,
+powerbi,aggregation_study.csv,SeasonalNaive_MAPE_test,float64,
+powerbi,aggregation_study.csv,SeasonalNaive_definition,object,
+powerbi,longterm_backtest_metrics.csv,Model,object,Nom du modèle
+powerbi,longterm_backtest_metrics.csv,Horizon_months,int64,Horizon de backtest (mois)
+powerbi,longterm_backtest_metrics.csv,N_origins,int64,
+powerbi,longterm_backtest_metrics.csv,MAE,float64,Erreur absolue moyenne (MW)
+powerbi,longterm_backtest_metrics.csv,MSE,float64,Erreur quadratique moyenne
+powerbi,longterm_backtest_metrics.csv,RMSE,float64,Racine de l'erreur quadratique moyenne (MW)
+powerbi,longterm_backtest_metrics.csv,R2,float64,Coefficient de détermination
+powerbi,longterm_backtest_metrics.csv,MAPE,float64,Erreur absolue moyenne en % (y ≠ 0)
+powerbi,longterm_backtest_metrics.csv,sMAPE,float64,MAPE symétrique en %
+powerbi,longterm_backtest_metrics.csv,Bias_pct,float64,
+powerbi,longterm_backtest_metrics.csv,AnnualBlock_MAPE,float64,
+powerbi,longterm_backtest_metrics.csv,IsSelected,int64,1 = modèle/stratégie retenu(e) par validation
+powerbi,longterm_forecast_monthly_all_models.csv,MonthStart,object,Premier jour du mois
+powerbi,longterm_forecast_monthly_all_models.csv,Model,object,Nom du modèle
+powerbi,longterm_forecast_monthly_all_models.csv,Load_MW,float64,Charge électrique (MW) : réelle ('Actual') ou prévue ('Forecast') selon Type
+powerbi,longterm_forecast_monthly_all_models.csv,IsSelected,int64,1 = modèle/stratégie retenu(e) par validation
+powerbi,longterm_forecast_monthly.csv,MonthStart,object,Premier jour du mois
+powerbi,longterm_forecast_monthly.csv,Year,int32,Année
+powerbi,longterm_forecast_monthly.csv,Month,int32,Mois (1-12)
+powerbi,longterm_forecast_monthly.csv,Region,object,Région / série PJM
+powerbi,longterm_forecast_monthly.csv,Type,object,Actual = valeur historique réelle ; Forecast = estimation future
+powerbi,longterm_forecast_monthly.csv,Model,object,Nom du modèle
+powerbi,longterm_forecast_monthly.csv,StepAhead,int64,Nombre de mois après le dernier mois réel
+powerbi,longterm_forecast_monthly.csv,Load_MW,float64,Charge électrique (MW) : réelle ('Actual') ou prévue ('Forecast') selon Type
+powerbi,longterm_forecast_monthly.csv,Lower_MW,float64,Borne basse de l'intervalle empirique 90 % (vide pour les valeurs réelles)
+powerbi,longterm_forecast_monthly.csv,Upper_MW,float64,Borne haute de l'intervalle empirique 90 %
+powerbi,longterm_forecast_monthly.csv,ModelSpread_Min_MW,float64,Prévision minimale parmi tous les modèles
+powerbi,longterm_forecast_monthly.csv,ModelSpread_Max_MW,float64,Prévision maximale parmi tous les modèles
+powerbi,longterm_forecast_monthly.csv,IntervalMethod,object,empirical_backtest ou extrapolated_sqrt_heuristic (au-delà de l'horizon testé)
+powerbi,longterm_forecast_monthly.csv,HoursInMonth,int32,Heures dans le mois
+powerbi,longterm_forecast_monthly.csv,Energy_MWh,float64,Énergie (MWh) = charge moyenne × heures
+powerbi,actual_vs_forecast_monthly.csv,Month,object,Mois (1-12)
+powerbi,actual_vs_forecast_monthly.csv,Region,object,Région / série PJM
+powerbi,actual_vs_forecast_monthly.csv,Actual,float64,
+powerbi,actual_vs_forecast_monthly.csv,Forecast,float64,
+powerbi,actual_vs_forecast_monthly.csv,Segment,object,
+powerbi,actual_vs_forecast_monthly_full.csv,Month,object,Mois (1-12)
+powerbi,actual_vs_forecast_monthly_full.csv,Region,object,Région / série PJM
+powerbi,actual_vs_forecast_monthly_full.csv,Actual,float64,
+powerbi,actual_vs_forecast_monthly_full.csv,Forecast,float64,
+powerbi,actual_vs_forecast_monthly_full.csv,Segment,object,
+powerbi,actual_vs_forecast_monthly_full.csv,Lower_MW,float64,Borne basse de l'intervalle empirique 90 % (vide pour les valeurs réelles)
+powerbi,actual_vs_forecast_monthly_full.csv,Upper_MW,float64,Borne haute de l'intervalle empirique 90 %
+powerbi,longterm_forecast_annual.csv,Year,int64,Année
+powerbi,longterm_forecast_annual.csv,Region,object,Région / série PJM
+powerbi,longterm_forecast_annual.csv,Type,object,Actual = valeur historique réelle ; Forecast = estimation future
+powerbi,longterm_forecast_annual.csv,Annual_Mean_MW,float64,"Charge moyenne annuelle (MW, pondérée par les heures)"
+powerbi,longterm_forecast_annual.csv,Lower_MW,float64,Borne basse de l'intervalle empirique 90 % (vide pour les valeurs réelles)
+powerbi,longterm_forecast_annual.csv,Upper_MW,float64,Borne haute de l'intervalle empirique 90 %
+powerbi,longterm_forecast_annual.csv,Energy_MWh,float64,Énergie (MWh) = charge moyenne × heures
+powerbi,longterm_forecast_annual.csv,N_Months,int64,Nombre de mois dans l'année du tableau
+powerbi,longterm_forecast_annual.csv,N_Actual_Months,int64,
+powerbi,longterm_forecast_annual.csv,N_Forecast_Months,int64,
+powerbi,longterm_forecast_annual.csv,YoY_pct,float64,Variation annuelle (%) entre années à 12 mois
+powerbi,classification_metrics.csv,Model,object,Nom du modèle
+powerbi,classification_metrics.csv,Type,object,Actual = valeur historique réelle ; Forecast = estimation future
+powerbi,classification_metrics.csv,Accuracy,float64,
+powerbi,classification_metrics.csv,Precision,float64,
+powerbi,classification_metrics.csv,Recall,float64,
+powerbi,classification_metrics.csv,F1,float64,
+powerbi,classification_metrics.csv,Error_rate,float64,
+powerbi,classification_metrics.csv,ROC_AUC,float64,
+powerbi,classification_metrics.csv,TN,int64,
+powerbi,classification_metrics.csv,FP,int64,
+powerbi,classification_metrics.csv,FN,int64,
+powerbi,classification_metrics.csv,TP,int64,
+powerbi,classification_metrics.csv,Val_F1,float64,
+powerbi,classification_metrics.csv,Train_rows,int64,
+powerbi,classification_metrics.csv,Fit_seconds,float64,
+powerbi,classification_metrics.csv,Selected,int64,
+powerbi,classification_metrics.csv,Threshold_MW,float64,
+powerbi,classification_metrics.csv,Region,object,Région / série PJM
+powerbi,classification_predictions_test.csv,Datetime,object,Horodatage horaire (heure locale du dataset)
+powerbi,classification_predictions_test.csv,Region,object,Région / série PJM
+powerbi,classification_predictions_test.csv,Load_MW,float64,Charge électrique (MW) : réelle ('Actual') ou prévue ('Forecast') selon Type
+powerbi,classification_predictions_test.csv,Threshold_MW,float64,
+powerbi,classification_predictions_test.csv,Actual_Class,int64,
+powerbi,classification_predictions_test.csv,Predicted_Class,int64,
+powerbi,classification_predictions_test.csv,Peak_Probability,float64,
+powerbi,classification_predictions_test.csv,Peak_Score,float64,
+powerbi,classification_predictions_test.csv,Model,object,Nom du modèle
+powerbi,classification_predictions_test.csv,Result,object,
+powerbi,dim_date.csv,Date,object,Date (jour)
+powerbi,dim_date.csv,Year,int32,Année
+powerbi,dim_date.csv,Quarter,int32,
+powerbi,dim_date.csv,Month,int32,Mois (1-12)
+powerbi,dim_date.csv,MonthName,object,
+powerbi,dim_date.csv,MonthShort,object,
+powerbi,dim_date.csv,YearMonth,object,
+powerbi,dim_date.csv,DayOfWeek,int32,Jour de semaine (0 = lundi ; dim_date : 1 = lundi)
+powerbi,dim_date.csv,DayName,object,
+powerbi,dim_date.csv,WeekOfYear,int64,
+powerbi,dim_date.csv,IsWeekend,int64,
+powerbi,dim_date.csv,Season,object,Saison
+powerbi,dim_date.csv,IsHoliday,int64,
+powerbi,dim_date.csv,IsFuture,int64,
+powerbi,dim_region.csv,Region,object,Région / série PJM
+powerbi,dim_region.csv,IsMainSeries,int64,1 = série principale de l'étude
+powerbi,dim_region.csv,Start,object,
+powerbi,dim_region.csv,End,object,
+powerbi,dim_region.csv,SpanYears,float64,
+powerbi,dim_region.csv,ValidHours,int64,
+powerbi,dim_region.csv,Coverage,float64,
+powerbi,dim_region.csv,Mean_MW,float64,
+powerbi,dim_region.csv,Max_MW,float64,
+powerbi,dim_region.csv,Min_MW,float64,
+powerbi,fact_hourly_main_series.csv,Datetime,object,Horodatage horaire (heure locale du dataset)
+powerbi,fact_hourly_main_series.csv,Region,object,Région / série PJM
+powerbi,fact_hourly_main_series.csv,Load_MW,float64,Charge électrique (MW) : réelle ('Actual') ou prévue ('Forecast') selon Type
+powerbi,fact_hourly_main_series.csv,IsImputed,int64,1 = valeur reconstituée (manquante à l'origine)
+powerbi,fact_hourly_main_series.csv,IsSpikeFlag,int64,1 = pic isolé détecté et corrigé

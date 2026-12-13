@@ -1,0 +1,24 @@
+{
+  "name": "Energy Consumption – Académique",
+  "dataColors": ["#4472C4", "#ED7D31", "#2F5597", "#A5A5A5", "#70AD47", "#FFC000", "#9DB7E0", "#C55A11"],
+  "background": "#FFFFFF",
+  "foreground": "#262626",
+  "tableAccent": "#4472C4",
+  "good": "#70AD47",
+  "neutral": "#FFC000",
+  "bad": "#C00000",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{ "show": true, "fontFamily": "Segoe UI Semibold", "fontSize": 12, "fontColor": { "solid": { "color": "#404040" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E6E6E6" } }, "radius": 4 }],
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F5F7FA" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+// Table Calendrier (Modélisation > Nouvelle table), puis : Outils de table > Marquer comme table de dates (colonne Date).
+// Trier « Mois » par « N° Mois » et « Jour semaine » par « N° Jour semaine » ; créer la hiérarchie Année > Trimestre > Mois > Jour.
+// Si Power BI est en français et signale une erreur de syntaxe, remplacer les virgules séparant des arguments par des points-virgules.
+Calendrier =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2002, 1, 1 ), DATE ( 2029, 12, 31 ) ),
+    "Année", YEAR ( [Date] ),
+    "Trimestre", "T" & QUARTER ( [Date] ),
+    "N° Mois", MONTH ( [Date] ),
+    "Mois", FORMAT ( [Date], "MMMM", "fr-FR" ),
+    "Année-Mois", FORMAT ( [Date], "yyyy-MM" ),
+    "Jour", DAY ( [Date] ),
+    "N° Jour semaine", WEEKDAY ( [Date], 2 ),
+    "Jour semaine", FORMAT ( [Date], "dddd", "fr-FR" )
+)

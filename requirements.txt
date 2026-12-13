@@ -1,0 +1,13 @@
+# Dépendances du notebook (installées par défaut sur Kaggle, sauf éventuellement optuna et shap)
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+statsmodels
+lightgbm
+xgboost
+catboost
+optuna
+shap
+joblib

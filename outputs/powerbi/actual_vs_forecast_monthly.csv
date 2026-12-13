@@ -1,0 +1,13 @@
+Month,Region,Actual,Forecast,Segment
+2018-04-01,PJME,27353.266666666666,27347.676495531527,"Test (LightGBM_Tuned, one-step-ahead)"
+2018-05-01,PJME,28599.951612903227,28638.031681101493,"Test (LightGBM_Tuned, one-step-ahead)"
+2018-06-01,PJME,32014.469444444443,32042.20513402978,"Test (LightGBM_Tuned, one-step-ahead)"
+2018-07-01,PJME,36696.7379032258,36726.85420108305,"Test (LightGBM_Tuned, one-step-ahead)"
+2018-08-01,PJME,,35619.13052102889,Future (long-term model: ETS_notrend)
+2018-09-01,PJME,,30543.738106219607,Future (long-term model: ETS_notrend)
+2018-10-01,PJME,,27191.572565439685,Future (long-term model: ETS_notrend)
+2018-11-01,PJME,,28414.46003775181,Future (long-term model: ETS_notrend)
+2018-12-01,PJME,,31748.731562728975,Future (long-term model: ETS_notrend)
+2019-01-01,PJME,,33440.22509237527,Future (long-term model: ETS_notrend)
+2019-02-01,PJME,,32546.269642023737,Future (long-term model: ETS_notrend)
+2019-03-01,PJME,,29591.000021044954,Future (long-term model: ETS_notrend)

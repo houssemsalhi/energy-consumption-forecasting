@@ -1,0 +1,58 @@
+{
+  "features": [
+    "hour",
+    "dayofweek",
+    "month",
+    "dayofyear",
+    "weekofyear",
+    "is_weekend",
+    "season",
+    "is_holiday",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_24",
+    "lag_48",
+    "lag_72",
+    "lag_168",
+    "lag_336",
+    "roll_mean_24",
+    "roll_std_24",
+    "roll_mean_168",
+    "roll_std_168"
+  ],
+  "lags": [
+    1,
+    2,
+    3,
+    24,
+    48,
+    72,
+    168,
+    336
+  ],
+  "windows": [
+    24,
+    168
+  ],
+  "model": "LightGBM_Tuned",
+  "params": {
+    "learning_rate": 0.13394334706750485,
+    "num_leaves": 159,
+    "min_child_samples": 72,
+    "subsample": 0.5102922471479012,
+    "colsample_bytree": 0.9849549260809971,
+    "reg_lambda": 2.1368329072358767,
+    "reg_alpha": 0.0070689749506246055
+  },
+  "trained_until": "2018-08-03 00:00:00",
+  "seed": 42
+}
